@@ -1,0 +1,1 @@
+async function load(){let d=await fetch('/api/stats').then(r=>r.json());document.getElementById('stats').innerHTML='<div class=card>Total commits: '+d.total+'</div>';document.getElementById('commits').innerHTML=d.commits.map(c=>'<div class=card><b>'+c.author+'</b><br>'+c.message+'<br><small>'+c.date+'</small></div>').join('');} load(); setInterval(load,10000);
